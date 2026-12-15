@@ -30,4 +30,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'bps' => [
+        'base_url' => env('BPS_API_BASE_URL', 'https://webapi.bps.go.id/v1/api'),
+        'api_key' => env('BPS_API_KEY'),
+    ],
+
 ];

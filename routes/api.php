@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BpsApiController;
 use App\Http\Controllers\FromController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,3 +21,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/form', [FromController::class, 'store']);
+
+Route::get('/bps/dataexim', [BpsApiController::class, 'dataExim']);

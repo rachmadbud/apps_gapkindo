@@ -44,6 +44,33 @@ If you need to alter the database on your development:
 
 Reference: laravel-migrate: https://laravel.com/docs/10.x/migrations
 
+## API Data Ekspor Impor BPS
+
+Endpoint lokal meneruskan permintaan ke WebAPI BPS. Simpan API key di `.env`, jangan
+di frontend atau URL yang dibagikan:
+
+```env
+BPS_API_BASE_URL=https://webapi.bps.go.id/v1/api
+BPS_API_KEY=isi_api_key_anda
+```
+
+Default endpoint sesuai contoh BPS:
+
+```text
+GET /api/bps/dataexim
+```
+
+Parameter default: `sumber=1`, `periode=2`, `kodehs=03;04`, `jenishs=1`, `tahun=2019`.
+Setiap nilai dapat dioverride melalui query string, misalnya:
+
+```text
+GET /api/bps/dataexim?sumber=1&periode=2&kodehs=03%3B04&jenishs=1&tahun=2019
+```
+
+Server menambahkan API key dari konfigurasi saat memanggil BPS dan meneruskan
+respons JSON tanpa mengirim key ke client. Setelah mengubah `.env`, jalankan
+`php artisan config:clear` bila konfigurasi aplikasi sedang di-cache.
+
 ## How to run locally
 
 This repo requires PHP >= 8.2
